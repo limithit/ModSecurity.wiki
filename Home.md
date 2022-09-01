@@ -50,8 +50,10 @@ http {
 
 less /etc/nginx/modsecurity/modsecurity.conf
 ```q
+........
 #SecRuleEngine DetectionOnly
 SecRuleEngine On
 Include /etc/nginx/modsecurity/crs-setup.conf
 Include /etc/nginx/modsecurity/rules/*.conf
+........
 ```
