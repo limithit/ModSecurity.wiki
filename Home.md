@@ -90,3 +90,18 @@ logencoding = utf-8
 bantime = 72h
 findtime = 1h
 ```
+
+So in /var/log/fail2ban.log, any time the same IP triggers modsecurity 6 times in 1 hours  (fail2ban findtime=72h) you should see:
+```
+2022-09-05 13:49:41,956 fail2ban.filter         [10360]: INFO    Added logfile: '/var/log/nginx/logs/error.log' (pos = 75639, hash = f1e0404f6d1a5af57d9a39ba9c8dc93188
+2022-09-05 13:49:41,957 fail2ban.filter         [10360]: INFO      encoding: UTF-8
+2022-09-05 13:49:41,958 fail2ban.filter         [10360]: INFO      maxRetry: 2
+2022-09-05 13:49:41,958 fail2ban.filter         [10360]: INFO      findtime: 3600
+2022-09-05 13:49:41,958 fail2ban.actions        [10360]: INFO      banTime: 259200
+2022-09-05 13:49:41,961 fail2ban.jail           [10360]: INFO    Jail 'nginx-modsecurity' started
+2022-09-05 13:50:03,238 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:25
+2022-09-05 13:50:03,238 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:25
+2022-09-05 13:50:03,239 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:26
+2022-09-05 13:50:03,239 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:48
+2022-09-05 13:50:04,009 fail2ban.actions        [10360]: NOTICE  [nginx-modsecurity] Ban 192.168.181.1
+```
