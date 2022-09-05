@@ -79,7 +79,7 @@ ignoreregex =
 ```
 And add a section within /etc/fail2ban/jail.conf with:
 ```
-[nginx-naxsi]
+[nginx-modsecurity]
 enabled = true
 port = http,https
 filter = nginx-naxsi
