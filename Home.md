@@ -57,3 +57,33 @@ Include /etc/nginx/modsecurity/crs-setup.conf
 Include /etc/nginx/modsecurity/rules/*.conf
 ........
 ```
+
+## integration fail2ban
+
+# Configuration
+Very simple, create /etc/fail2ban/filter.d/nginx-modsecurity.conf with:
+```
+# Fail2Ban apache-modsec filter
+#
+
+[INCLUDES]
+
+before = common.conf
+
+[Definition]
+
+#failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)\]\s*)*Access denied with code [45]\d\d
+
+failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)\]\s*)*Access denied with code 403
+
+ignoreregex = 
+```
+And add a section within /etc/fail2ban/jail.conf with:
+```
+[nginx-naxsi]
+enabled = true
+port = http,https
+filter = nginx-naxsi
+logpath = /var/log/nginx/*error.log
+maxretry = 5
+```
