@@ -1,5 +1,5 @@
 Welcome to the ModSecurity wiki!
-
+# INSTALL modsecurity
 https://github.com/SpiderLabs/ModSecurity/wiki/Compilation-recipes-for-v3.x
 
 https://github.com/SpiderLabs/ModSecurity
@@ -19,6 +19,7 @@ cd /etc/nginx/modsecurity/rules/ && mv REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.co
 
 
 ```
+# Configuration
 less /etc/nginx/modsecurity/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
 ```
  SecRuleRemoveById 200002 200007
@@ -60,7 +61,6 @@ Include /etc/nginx/modsecurity/rules/*.conf
 
 ## integration fail2ban
 
-# Configuration
 Very simple, create /etc/fail2ban/filter.d/nginx-modsecurity.conf with:
 ```
 # modsecurity v3.0.7
