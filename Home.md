@@ -63,8 +63,7 @@ Include /etc/nginx/modsecurity/rules/*.conf
 # Configuration
 Very simple, create /etc/fail2ban/filter.d/nginx-modsecurity.conf with:
 ```
-# Fail2Ban apache-modsec filter
-#
+# Fail2Ban nginx-modsec filter
 
 [INCLUDES]
 
