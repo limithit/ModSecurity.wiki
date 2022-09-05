@@ -83,7 +83,7 @@ And add a section within /etc/fail2ban/jail.conf with:
 [nginx-modsecurity]
 enabled = true
 port = http,https
-filter = nginx-naxsi
+filter = nginx-modsecurity
 logpath = /var/log/nginx/*error.log
 maxretry = 3
 logencoding = utf-8
