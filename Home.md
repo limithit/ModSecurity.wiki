@@ -87,4 +87,6 @@ filter = nginx-naxsi
 logpath = /var/log/nginx/*error.log
 maxretry = 3
 logencoding = utf-8
+bantime = 72h
+findtime = 1h
 ```
