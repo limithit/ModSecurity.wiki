@@ -63,6 +63,7 @@ Include /etc/nginx/modsecurity/rules/*.conf
 # Configuration
 Very simple, create /etc/fail2ban/filter.d/nginx-modsecurity.conf with:
 ```
+# modsecurity v3.0.7
 # Fail2Ban nginx-modsec filter
 
 [INCLUDES]
@@ -84,5 +85,6 @@ enabled = true
 port = http,https
 filter = nginx-naxsi
 logpath = /var/log/nginx/*error.log
-maxretry = 5
+maxretry = 3
+logencoding = utf-8
 ```
