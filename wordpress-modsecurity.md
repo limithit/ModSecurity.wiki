@@ -1,23 +1,6 @@
 # WordPress ModSecurity Rule Set (WPRS)
 This ruleset extends the OWASP CRS (https://github.com/SpiderLabs/owasp-modsecurity-crs) and includes specific rules in order to protect the most critical aspects of the famous WordPress CMS.
 
-## Table of contents
-- [Install](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#install)
-  - [Use with OWASP CRS](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#use-with-owasp-crs)
-- [Configuration](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#configurations)
-  - [Real Client IP Address](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#real-client-ip-address)
-  - [Mitigate Brute-force](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#mitigate-brute-force-attacks)
-    - [Time Span](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#time-span)
-    - [Threshold](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#threshold)
-    - [Ban period](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#ban-period)
-  - [Block user enumeration](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#user-enumeration)
-  - [Block access to xmlrpc.php](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#block-access-to-xmlrpcphp)
-  - [Log login and logout events](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#log-login-and-logout-events)
-
-
-# Install
-just clone this repository with `git clone https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset.git`
-
 ### Use with OWASP CRS
 This rule set is intended to be used with the OWASP CRS3. You just need to clone this repository and then includes it in your modsecurity.conf:
 
