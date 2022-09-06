@@ -35,7 +35,7 @@ alias melidmsg='grep -o "\[id [^]]*\].*\[msg [^]]*\]" | sed -e "s/\].*\[/] [/" \
 cat /var/log/modsec_audit.log |melidmsg |sort|uniq -c|sort -rn
 ```
 
-```
+```nginx
 .............
 http {
     log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
