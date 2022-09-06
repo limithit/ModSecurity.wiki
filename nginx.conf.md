@@ -1,4 +1,4 @@
-```
+```nginx
 user nginx;
 worker_processes auto;
 error_log /var/log/nginx/error.log;
@@ -72,7 +72,8 @@ http {
 
           access_log /var/log/nginx/workstation_access.log;
           error_log /var/log/nginx/workstation_error.log;
-        location /{
+
+            location /{
                 
                 if ($request_method = OPTIONS) {
                         set $all_hear "Content-Type,Accept,User-Agent,X-Requested-With,Cache-Control,Authorization,Host,Pragma,Access-Control-Request-Method,companycode,merchantcode,Origin,Sec-Fetch-Mode,Referer,Accept-Language,Access-Control-Allow-Origin,Access-Control-Request-Headers,${http_access_control_request_headers}";
