@@ -1,4 +1,3 @@
-## README
 # WordPress ModSecurity Rule Set (WPRS)
 This ruleset extends the OWASP CRS (https://github.com/SpiderLabs/owasp-modsecurity-crs) and includes specific rules in order to protect the most critical aspects of the famous WordPress CMS.
 
@@ -14,8 +13,6 @@ This ruleset extends the OWASP CRS (https://github.com/SpiderLabs/owasp-modsecur
   - [Block user enumeration](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#user-enumeration)
   - [Block access to xmlrpc.php](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#block-access-to-xmlrpcphp)
   - [Log login and logout events](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#log-login-and-logout-events)
-- [Test Brute-Froce Attacks](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#test-brute-force-attack)
-- [Contribute!](https://github.com/theMiddleBlue/wordpress-modsecurity-ruleset#contribute)
 
 
 # Install
@@ -171,12 +168,6 @@ default: 1
 ```perl
 SecAction "id:22000020,phase:1,nolog,pass,t:none,setvar:tx.wprs_log_authentications=1"
 ```
-
-## Test Brute-Force Attack
-Following a brute-force attack test using wpscan, against the admin user.
-The WPRS ban the attacker IP and blocks all requests after 5 failed login:
-
-[![asciicast](https://asciinema.org/a/192223.png)](https://asciinema.org/a/192223)
 
 ## conf
 ### 01-SETUP.conf
