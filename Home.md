@@ -11,16 +11,16 @@ https://github.com/maxmind/libmaxminddb/releases/tag/1.6.0
 ```
 mkdir -p  /etc/nginx/modsecurity
 cp coreruleset/crs-setup.conf.example /etc/nginx/modsecurity/crs-setup.conf
-cp -r coreruleset/rules/ /etc/nginx/modsecurity
+cp -r coreruleset /etc/nginx/modsecurity
 cp ModSecurity/unicode.mapping  /etc/nginx/modsecurity/
 cp ModSecurity/modsecurity.conf-recommended /etc/nginx/modsecurity/modsecurity.conf
-cd /etc/nginx/modsecurity/rules/ && mv REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example \
-  && mv RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example  RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
+cd /etc/nginx/modsecurity/coreruleset/rules/ && mv REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example \
+  && mv RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example  RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf && git pull
 
 
 ```
 # Configuration
-less /etc/nginx/modsecurity/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+less /etc/nginx/modsecurity/coreruleset/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
 ```
  SecRuleRemoveById 200002 200007
  SecRule REQUEST_URI "@beginsWith /oapi/record/start/edit" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveById=931100"
@@ -119,6 +119,5 @@ So in /var/log/fail2ban.log, any time the same IP triggers modsecurity 6 times i
 2022-09-05 13:50:03,238 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:25
 2022-09-05 13:50:03,238 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:25
 2022-09-05 13:50:03,239 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:26
-2022-09-05 13:50:03,239 fail2ban.filter         [10360]: INFO    [nginx-modsecurity] Found 192.168.181.1 - 2022-09-05 13:49:48
 2022-09-05 13:50:04,009 fail2ban.actions        [10360]: NOTICE  [nginx-modsecurity] Ban 192.168.181.1
 ```
