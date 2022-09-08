@@ -24,6 +24,7 @@ cd /etc/nginx/modsecurity/coreruleset/rules/ && git pull
 ```
 
 # Configuration
+### Add Whitelist
 less /etc/nginx/modsecurity/coreruleset/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
 ```
  SecRuleRemoveById 200002 200007
@@ -31,6 +32,7 @@ less /etc/nginx/modsecurity/coreruleset/rules/REQUEST-900-EXCLUSION-RULES-BEFORE
  SecRule REQUEST_URI "@beginsWith /oapi/record/start/edit" "id:1002,phase:1,pass,nolog,ctl:ruleRemoveById=949110"
  SecRule REQUEST_URI "@beginsWith /oapi/record/handle/list" "id:1003,phase:1,pass,nolog,ctl:ruleRemoveById=920170"
 ```
+### Define shortcut commands to filter logs
 ```
 alias meldata='grep -o "\[data [^]]*" | cut -d\" -f2'
 alias melfile='grep -o "\[file [^]]*" | cut -d\" -f2'
