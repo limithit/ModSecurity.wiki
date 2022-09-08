@@ -14,8 +14,10 @@ cp coreruleset/crs-setup.conf.example /etc/nginx/modsecurity/crs-setup.conf
 cp -r coreruleset /etc/nginx/modsecurity
 cp ModSecurity/unicode.mapping  /etc/nginx/modsecurity/
 cp ModSecurity/modsecurity.conf-recommended /etc/nginx/modsecurity/modsecurity.conf
-cd /etc/nginx/modsecurity/coreruleset/rules/ && mv REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example \
-  && mv RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example  RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf && git pull
+cd /etc/nginx/modsecurity/coreruleset/rules/ \
+  && mv REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example \
+  && mv RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example  RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf \
+  && git pull
 
 
 ```
