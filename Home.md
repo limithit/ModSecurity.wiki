@@ -74,7 +74,7 @@ less /etc/nginx/modsecurity/modsecurity.conf
 #SecRuleEngine DetectionOnly
 SecRuleEngine On
 Include /etc/nginx/modsecurity/crs-setup.conf
-Include /etc/nginx/modsecurity/rules/*.conf
+Include /etc/nginx/modsecurity/coreruleset/rules/*.conf
 ........
 ```
 
