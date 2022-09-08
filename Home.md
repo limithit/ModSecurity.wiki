@@ -80,7 +80,7 @@ Include /etc/nginx/modsecurity/coreruleset/rules/*.conf
 ........
 ```
 
-## integration fail2ban
+### integration fail2ban
 
 Very simple, create /etc/fail2ban/filter.d/nginx-modsecurity.conf with:
 ```
