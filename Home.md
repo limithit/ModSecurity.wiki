@@ -28,9 +28,24 @@ less /etc/nginx/modsecurity/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
  SecRule REQUEST_URI "@beginsWith /oapi/record/handle/list" "id:1003,phase:1,pass,nolog,ctl:ruleRemoveById=920170"
 ```
 ```
+alias meldata='grep -o "\[data [^]]*" | cut -d\" -f2'
+alias melfile='grep -o "\[file [^]]*" | cut -d\" -f2'
+alias melhostname='grep -o "\[hostname [^]]*" | cut -d\" -f2'
+alias melid='grep -o "\[id [^]]*" | cut -d\" -f2'
+alias melidmsg='grep -o "\[id [^]]*\].*\[msg [^]]*\]" | sed -e "s/\].*\[/] [/" -e "s/\[msg //" | cut -d\  -f2- | tr -d "\]\"" | sed -e "s/(Total .*/(Total ...) .../" -e "s/Incoming and Outgoing Score: [0-9]* [0-9]*/Incoming and Outgoing Score: .../"'
+alias melip='grep -o "\[client [^]]*" | cut -b9-'
+alias melline='grep -o "\[line [^]]*" | cut -d\" -f2'
+alias melmatch='grep -o " at [^\ ]*\. \[file" | sed -e "s/\. \[file//" | cut -b5-'
+alias melmsg='grep -o "\[msg [^]]*" | cut -d\" -f2 | sed -e "s/(Total .*/(Total ...) .../"'
+alias melsummary='grep -o -E " (at|against) .*\[file.*\[id \"[0-9]+.*\[msg \"[^\"]+" | tr -d \" | sed -e "s/ at the end of input at/ at/" -e "s/ required. /. /" -e "s/\[rev .*\[msg/[msg/" -e "s/\. / /" -e "s/(Total .*/(Total ...) .../" | tr -d \] | cut -d\  -f3,9,11- | sed -e "s/^\([^ ]*\) \([^ ]*\)/\2 \1/" | awk "{ printf \"%+6s %-35s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %s %s\n\", \$1, \$2, \$3, \$4, \$5, \$6, \$7, \$8, \$9, \$10, \$11, \$12, \$13, \$14, \$15, \$16, \$17, \$18, \$19, \$20 }" | sed -e "s/\ *$//"'
+alias meltags='tr "]" "\n" | tr "[" "\n" | grep "tag \"" | cut -b6- | tr -d "\""'
+alias meltimestamp='cut -b2-25'
+alias melunique_id='grep -o "\[unique_id [^]]*" | cut -d\" -f2'
+alias meluri='grep -o "\[uri [^]]*" | cut -d\" -f2'
 alias melidmsg='grep -o "\[id [^]]*\].*\[msg [^]]*\]" | sed -e "s/\].*\[/] [/" \
 -e "s/\[msg //" | cut -d\  -f2- | tr -d "\]\"" | sed -e "s/(Total .*/(Total ...) .../" \
 -e "s/Incoming and Outgoing Score: [0-9]* [0-9]*/Incoming and Outgoing Score: .../"'
+
 
 cat /var/log/modsec_audit.log |melidmsg |sort|uniq -c|sort -rn
 ```
