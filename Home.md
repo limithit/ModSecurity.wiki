@@ -1,5 +1,7 @@
 Welcome to the ModSecurity wiki!
 # INSTALL modsecurity
+https://github.com/SpiderLabs/ModSecurity/wiki
+
 https://github.com/SpiderLabs/ModSecurity/wiki/Compilation-recipes-for-v3.x
 
 https://github.com/SpiderLabs/ModSecurity
