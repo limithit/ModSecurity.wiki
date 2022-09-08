@@ -1,3 +1,4 @@
+# Configuration References
 ```nginx
 user nginx;
 worker_processes auto;
