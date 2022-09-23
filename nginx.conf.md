@@ -15,13 +15,13 @@ events {
 http {
     log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
                       '$status $body_bytes_sent "$http_referer" '
-                      '"$http_user_agent" "$http_x_forwarded_for" "$server_name-$request_id"';
+                      '"$http_user_agent" "$http_x_forwarded_for" "$server_name_$request_id"';
 
     access_log  /var/log/nginx/access.log  main;
 
     modsecurity on;
     modsecurity_rules_file /etc/nginx/modsecurity/modsecurity.conf;
-    modsecurity_transaction_id "$server_name-$request_id";
+    modsecurity_transaction_id "$server_name_$request_id";
     sendfile            on;
     tcp_nopush          on;
     tcp_nodelay         on;
