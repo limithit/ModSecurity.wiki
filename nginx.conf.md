@@ -93,7 +93,7 @@ http {
            location = /50x.html {
             add_header Content-Type 'text/html; charset=utf-8';
           #  return 200 "$server_name--$request_id";
-            return 200 "<!DOCTYPE html><html><head><meta charset=utf-8><body><p><b>We are sorry, but your access was blocked because the URL you visited may pose a security threat to the site.</b><br>code: $status<br>ip: $remote_addr<br>server_name: $server_name<br>Tracking ID: $request_id</p>";
+             return 200 "<!DOCTYPE html><html><head><meta charset=utf-8><body><p><b>We are sorry, but your access was blocked because the URL you visited may pose a security threat to the site.</b><br>status:&ensp;$status<br>remote_addr:&ensp;$remote_addr<br>server_name:&ensp;$server_name<br>date:&ensp;$time_local<br>tracking ID:&ensp;$request_id</p>";
         }
 
  }
