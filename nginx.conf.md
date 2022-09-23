@@ -15,12 +15,13 @@ events {
 http {
     log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
                       '$status $body_bytes_sent "$http_referer" '
-                      '"$http_user_agent" "$http_x_forwarded_for" $request_id';
+                      '"$http_user_agent" "$http_x_forwarded_for" "$server_name-$request_id"';
 
     access_log  /var/log/nginx/access.log  main;
 
     modsecurity on;
     modsecurity_rules_file /etc/nginx/modsecurity/modsecurity.conf;
+    modsecurity_transaction_id "$server_name-$request_id";
     sendfile            on;
     tcp_nopush          on;
     tcp_nodelay         on;
@@ -64,7 +65,6 @@ http {
         server {
         listen 443 ssl;
         server_name node1.xx.com node2.xx.com;
-              modsecurity_transaction_id "$server_name-$request_id";
               ssl_certificate       cert/4390688__node.com.pem;
               ssl_certificate_key   cert/4390688__node.com.key;
               ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4;
