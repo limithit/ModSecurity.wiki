@@ -91,7 +91,6 @@ http {
         }
            error_page  403 444  /50x.html;
            location = /50x.html {
-            root   html;
             return 200 "$request_id";
         }
 
