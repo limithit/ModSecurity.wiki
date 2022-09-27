@@ -101,3 +101,17 @@ http {
  }
 
 ```
+
+# LogRotate 
+```
+cat /etc/logrotate.d/modsec
+/var/log/modsec_audit.log
+{
+        rotate 31
+        daily
+        missingok
+        compress
+        delaycompress
+        notifempty
+}
+```
