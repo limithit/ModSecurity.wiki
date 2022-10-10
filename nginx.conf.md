@@ -13,10 +13,10 @@ events {
 }
 
 http {
-    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" "$request_time"'
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request"'
                       '$status $body_bytes_sent "$http_referer" '
                       '"$http_user_agent" "$http_x_forwarded_for" "$server_name--$request_id"'
-                      '"$upstream_addr" "$upstream_response_time" "$http_x_custom_header"';
+                      '"$upstream_addr" "$upstream_response_time" "$request_time" "$http_x_custom_header"';
 
     access_log  /var/log/nginx/access.log  main;
 
