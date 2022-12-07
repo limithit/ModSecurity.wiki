@@ -33,7 +33,7 @@ filebeat.inputs:
   json.overwrite_keys: true
 
 output.elasticsearch:
-  hosts: ["146.56.226.39:9200"]
+  hosts: ["192.168.1.2:9200"]
   index: "modsecurity-%{+yyyy.MM.dd}"
 setup.template.name: "modsecurity"
 setup.template.pattern: "modsecurity-*"
