@@ -15,7 +15,7 @@ input {
 
 output {
     elasticsearch {
-      hosts => "146.56.226.39:9200"
+      hosts => "192.168.1.2:9200"
       index => "modsecurity-%{+YYYY.MM.dd}"
     }
 }
