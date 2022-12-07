@@ -2,7 +2,7 @@
 edit/etc/nginx/modsecurity/modsecurity.conf
 SecAuditLogFormat JSON
 ```
-
+## logstash
 less /etc/logstash/conf.d/modsecurity.conf
 ```
 input {
@@ -19,5 +19,26 @@ output {
       index => "modsecurity-%{+YYYY.MM.dd}"
     }
 }
+
+```
+## filebeat
+cat /etc/filebeat/modsecurity.yml
+```
+filebeat.inputs:
+- type: log
+  enabled: true
+  encoding: UTF-8
+  paths: /var/log/modsec_audit.log
+  json.keys_under_root: true
+  json.overwrite_keys: true
+
+output.elasticsearch:
+  hosts: ["146.56.226.39:9200"]
+  index: "modsecurity-%{+yyyy.MM.dd}"
+setup.template.name: "modsecurity"
+setup.template.pattern: "modsecurity-*"
+setup.ilm.enabled: false
+setup.template.enabled: false
+setup.template.overwrite: true
 
 ```
