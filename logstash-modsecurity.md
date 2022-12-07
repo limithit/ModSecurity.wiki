@@ -22,6 +22,7 @@ output {
 
 ```
 ## filebeat
+cd /etc/filebeat && ./filebeat -e -c modsecurity.yml -d Publish >> /dev/null 2>&1 &
 cat /etc/filebeat/modsecurity.yml
 ```
 filebeat.inputs:
