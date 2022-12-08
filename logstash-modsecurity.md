@@ -3,6 +3,7 @@ edit/etc/nginx/modsecurity/modsecurity.conf
 SecAuditLogFormat JSON
 ```
 ## logstash
+systemctl enable logstash --now
 less /etc/logstash/conf.d/modsecurity.conf
 ```
 input {
@@ -22,7 +23,7 @@ output {
 
 ```
 ## filebeat
-cd /etc/filebeat && ./filebeat -e -c modsecurity.yml -d Publish >> /dev/null 2>&1 &
+systemctl enable filebeat --now
 cat /etc/filebeat/modsecurity.yml
 ```
 filebeat.inputs:
