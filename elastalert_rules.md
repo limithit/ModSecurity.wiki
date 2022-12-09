@@ -65,6 +65,7 @@ include:
   - transaction.request.headers.Host
   - transaction.client_ip
   - transaction.request.uri
+  - transaction.response.http_code
   - transaction.host_ip
   - transaction.host_port
   - transaction.request.method
