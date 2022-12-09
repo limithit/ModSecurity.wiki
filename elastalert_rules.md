@@ -14,6 +14,9 @@ filter:
 - query:
     query_string:
       query: "Attack OR Injection OR CVE- NOT (Hidden OR DROP OR Reputation OR Traffic OR Zmap)"
+     # query: "request: select.+(from|limit) OR request: union(.*?)select OR request: into.+(dump|out)file OR   
+     #   status: (400|404|500|501)
+     #   NOT (request:_health.html OR remote_addr:1.1.1.1)"
 
 realert:
   minutes: 5
