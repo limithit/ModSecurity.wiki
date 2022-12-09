@@ -1,0 +1,73 @@
+## cat rules/attack.yaml
+```
+name: attack
+type: frequency
+
+index: logstash-alert-*
+num_events: 5
+timeframe:
+  minutes: 10
+filter:
+- query:
+    query_string:
+      query: "Attack OR Injection OR CVE-"
+
+realert:
+  minutes: 5
+query_key:
+  - dest_ip
+include:
+  - alert.category
+  - alert.signature
+  - dest_ip
+  - dest_port
+  - src_ip
+  - http.url
+
+# (Required)
+# The alert is use when a match is found
+alert:
+- "debug"
+- "elastalert_modules.dingtalk_alert.DingTalkAlerter"
+
+dingtalk_webhook: "https://oapi.dingtalk.com/robot/send?access_token=xxx"
+dingtalk_msgtype: "text"
+
+```
+## cat rules/waf.yaml
+```
+name: modsecurity
+type: any
+
+index: modsecurity-*
+num_events: 1
+timeframe:
+  minutes: 1
+
+filter:
+- query:
+        query_string:
+                query: "transaction.messages.details.ruleId: 949110" 
+realert:
+  minutes: 10
+query_key:
+  - transaction.client_ip
+include:
+  - transaction.messages.details.ruleId
+  - transaction.request.headers.Host
+  - transaction.client_ip
+  - transaction.request.uri
+  - transaction.host_ip
+  - transaction.host_port
+  - transaction.request.method
+  - transaction.messages.message
+# (Required)
+# The alert is use when a match is found
+alert:
+- "debug"
+- "elastalert_modules.dingtalk_alert.DingTalkAlerter"
+
+dingtalk_webhook: "https://oapi.dingtalk.com/robot/send?access_token=xxx"
+dingtalk_msgtype: "text"
+
+```
