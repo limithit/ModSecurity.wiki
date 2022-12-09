@@ -1,5 +1,6 @@
-# /usr/bin/python3 /usr/local/bin/elastalert --verbose --config config.yaml
-
+`
+ /usr/bin/python3 /usr/local/bin/elastalert --verbose --config config.yaml
+`
 ## cat rules/attack.yaml
 ```
 name: attack
