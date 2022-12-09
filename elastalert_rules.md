@@ -13,7 +13,7 @@ timeframe:
 filter:
 - query:
     query_string:
-      query: "Attack OR Injection OR CVE-"
+      query: "Attack OR Injection OR CVE- NOT (Hidden OR DROP OR Reputation OR Traffic OR Zmap)"
 
 realert:
   minutes: 5
