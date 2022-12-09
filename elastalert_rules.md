@@ -1,5 +1,5 @@
 `
- /usr/bin/python3 /usr/local/bin/elastalert --verbose --config config.yaml
+ nohup elastalert --verbose --config config.yaml --rule rules/attack.yaml >>elastalert.log 2>&1 &
 `
 ## cat rules/attack.yaml
 ```
