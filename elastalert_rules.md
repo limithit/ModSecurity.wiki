@@ -55,7 +55,7 @@ timeframe:
 filter:
 - query:
         query_string:
-                query: "transaction.messages.details.ruleId: 949110" 
+                query: "transaction.messages.details.ruleId: 949110 OR transaction.response.http_code: 403" 
 realert:
   minutes: 10
 query_key:
