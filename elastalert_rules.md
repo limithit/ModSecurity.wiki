@@ -43,12 +43,14 @@ dingtalk_msgtype: "text"
 ## cat rules/waf.yaml
 ```
 name: modsecurity
-type: any
+#type: any
+type: frequency
+
 
 index: modsecurity-*
-num_events: 1
+num_events: 2
 timeframe:
-  minutes: 1
+  minutes: 5
 
 filter:
 - query:
