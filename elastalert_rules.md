@@ -70,6 +70,7 @@ include:
   - transaction.host_port
   - transaction.request.method
   - transaction.messages.message
+  - transaction.messages.details.match
 # (Required)
 # The alert is use when a match is found
 alert:
