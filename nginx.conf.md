@@ -4,7 +4,7 @@ user nginx;
 worker_processes auto;
 error_log /var/log/nginx/error.log;
 pid /run/nginx.pid;
-
+worker_rlimit_nofile   10240;
 # Load dynamic modules. See /usr/share/doc/nginx/README.dynamic.
 #include /usr/share/nginx/modules/*.conf;
 
