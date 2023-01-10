@@ -1,5 +1,5 @@
 `
- nohup elastalert --verbose --config config.yaml --rule rules/attack.yaml >>elastalert.log 2>&1 &
+ nohup elastalert --verbose --config config.yaml  >>elastalert.log 2>&1 &
 `
 ## cat rules/attack.yaml
 ```
