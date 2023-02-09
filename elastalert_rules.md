@@ -55,7 +55,7 @@ timeframe:
 filter:
 - query:
         query_string:
-                query: "transaction.messages.details.ruleId: 949110 OR transaction.response.http_code: 403" 
+                query: "transaction.messages.details.ruleId: 949110 OR transaction.response.http_code: 403 NOT (transaction.messages.details.ruleId: 920350 OR transaction.request.headers.Host: www.sshfortress.com)" 
 realert:
   minutes: 10
 query_key:
