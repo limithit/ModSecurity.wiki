@@ -33,9 +33,11 @@ less /etc/nginx/modsecurity/coreruleset/rules/REQUEST-900-EXCLUSION-RULES-BEFORE
  SecRuleRemoveById 200002 200007
  SecRule REQUEST_URI "@beginsWith /oapi/record/start/edit" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveById=931100,ctl:ruleRemoveById=920170"
  SecRule REQUEST_HEADERS:Host "api.xx.com" "id:'1004',phase:2,t:none,t:lowercase,pass,nolog,ctl:ruleRemoveById=931100"
- SecRule REQUEST_URI "@endsWith  /delete" "id:1005,phase:2,pass,nolog,ctl:ruleRemoveById=930130,ctl:ruleRemoveById=949110"
+ SecRule REQUEST_URI "@endsWith  /delete" "id:1005,phase:2,pass,nolog,ctl:ruleRemoveById=949110"
 
 ```
+[most rule](https://github.com/limithit/modsecurity-rule)
+
 ### Define shortcut commands to filter logs
 ```
 alias meldata='grep -o "\[data [^]]*" | cut -d\" -f2'
