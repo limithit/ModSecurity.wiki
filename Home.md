@@ -28,12 +28,10 @@ cd /etc/nginx/modsecurity/coreruleset/rules/ && git pull
 # Configuration
 ### Add Whitelist
 less /etc/nginx/modsecurity/coreruleset/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
-`Do not remove the 949110 rule, as it will allow most attacks, after which direct warnings are handled according to contextual prompts`
+`Do not remove the 949110,959100 rule, as it will allow most attacks, after which direct warnings are handled according to contextual prompts`
 ```
  SecRuleRemoveById 200002 200007
- SecRule REQUEST_URI "@beginsWith /oapi/record/start/edit" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveById=931100"
- SecRule REQUEST_URI "@beginsWith /oapi/record/start/edit" "id:1002,phase:1,pass,nolog,ctl:ruleRemoveById=949110"
- SecRule REQUEST_URI "@beginsWith /oapi/record/handle/list" "id:1003,phase:1,pass,nolog,ctl:ruleRemoveById=920170"
+ SecRule REQUEST_URI "@beginsWith /oapi/record/start/edit" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveById=931100,ctl:ruleRemoveById=920170"
  SecRule REQUEST_HEADERS:Host "api.xx.com" "id:'1004',phase:2,t:none,t:lowercase,pass,nolog,ctl:ruleRemoveById=931100"
  SecRule REQUEST_URI "@endsWith  /delete" "id:1005,phase:2,pass,nolog,ctl:ruleRemoveById=930130,ctl:ruleRemoveById=949110"
 
