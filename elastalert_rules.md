@@ -7,6 +7,8 @@ name: attack
 type: frequency
 
 index: logstash-alert-*
+
+# Alert on 5 matches in 10 minutes
 num_events: 5
 timeframe:
   minutes: 10
@@ -17,7 +19,7 @@ filter:
      # query: "request: select.+(from|limit) OR request: union(.*?)select OR request: into.+(dump|out)file OR   
      #   status: (400|404|500|501)
      #   NOT (request:_health.html OR remote_addr:1.1.1.1)"
-
+# Silence for 5 minutes after the alert, during which time the alert will not be repeated, using the keyword 'dest_ip' as the de-duplication condition
 realert:
   minutes: 5
 query_key:
