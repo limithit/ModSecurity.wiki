@@ -3,7 +3,8 @@ edit/etc/nginx/modsecurity/modsecurity.conf
 SecAuditLogFormat JSON
 ```
 ## logstash
-tail -f /var/log/modsec_audit.log |jq
+tail -f /var/log/modsec_audit.log | jq
+
 systemctl enable logstash --now
 less /etc/logstash/conf.d/modsecurity.conf
 ```
