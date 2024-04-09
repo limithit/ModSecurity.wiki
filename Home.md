@@ -83,6 +83,7 @@ less /etc/nginx/modsecurity/modsecurity.conf
 SecRuleEngine On
 Include /etc/nginx/modsecurity/crs-setup.conf
 Include /etc/nginx/modsecurity/coreruleset/rules/*.conf
+SecAuditLogParts ABCIJDEFHZ
 #Requests to exclude 200
 SecAuditLogRelevantStatus "^(?:5|4(?!04|02|00))(?!200)" 
 ........
