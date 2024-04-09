@@ -1,6 +1,7 @@
 ```
 edit/etc/nginx/modsecurity/modsecurity.conf
 SecAuditLogFormat JSON
+SecAuditLogParts ABCIJDEFHZ
 ```
 ## logstash
 tail -f /var/log/modsec_audit.log | jq
