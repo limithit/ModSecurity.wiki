@@ -84,6 +84,8 @@ SecRuleEngine On
 Include /etc/nginx/modsecurity/crs-setup.conf
 Include /etc/nginx/modsecurity/coreruleset/rules/*.conf
 SecAuditLogParts ABCIJDEFHZ
+SecAuditLogFormat JSON
+
 SecAuditLogRelevantStatus "^(?:5|4(?!04|02|00))" 
 ........
 ```
