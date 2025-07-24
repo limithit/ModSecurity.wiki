@@ -89,6 +89,29 @@ SecAuditLogFormat JSON
 SecAuditLogRelevantStatus "^(?:5|4(?!04|02|00))" 
 ........
 ```
+```
+SecAuditLogParts ABCIJDEFHZ 会记录以下信息：
+
+A: 请求头（Request Headers）
+
+B: 请求体（Request Body）
+
+C: 响应头（Response Headers）
+
+I: 请求时间（Request Time）
+
+J: 响应时间（Response Time）
+
+D: 请求 URL（Request URL）
+
+E: 请求方法（Request Method）
+
+F: 响应体（Response Body）
+
+H: HTTP 状态码（HTTP Status Code）
+
+Z: 请求源 IP 地址（Request IP Address）
+```
 
 ### integration fail2ban
 
