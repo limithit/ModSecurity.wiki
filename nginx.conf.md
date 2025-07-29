@@ -119,3 +119,39 @@ cat /etc/logrotate.d/modsec
         notifempty
 }
 ```
+
+## HTTP/3 on modsecurity config
+
+#### build
+```
+root@iZj6c34p81syrhmg5g67joZ:/usr/local/nginx/modsecurity/rules# /usr/local/nginx/sbin/nginx  -V
+nginx version: nginx/1.28.0
+built by gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04) 
+built with OpenSSL 3.0.13 30 Jan 2024
+TLS SNI support enabled
+configure arguments: --prefix=/usr/local/nginx --with-poll_module --with-threads --with-http_ssl_module --with-http_v2_module --with-http_v3_module --with-http_realip_module --with-http_addition_module --with-http_xslt_module --with-http_image_filter_module --with-http_sub_module --with-http_dav_module --with-http_flv_module --with-http_mp4_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_auth_request_module --with-http_random_index_module --with-http_secure_link_module --with-http_secure_link_module --with-http_slice_module --with-http_stub_status_module --with-http_perl_module --with-stream --with-debug --add-module=/root/ModSecurity-nginx
+```
+#### conf
+```nginx
+server {
+    listen 443 quic reuseport;
+    listen 443 ssl;
+
+    add_header Alt-Svc 'h3=":443"; ma=2592000'; # ma=max-age in seconds (optional but good practice)
+
+    ssl_protocols TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_certificate /usr/local/nginx/ssl/xx.com.pem;
+    ssl_certificate_key /usr/local/nginx/ssl/xx.com.key;
+    ssl_session_timeout 1d; # Longer session timeout for better performance with HTTP/3
+
+    server_name test.xx.com;
+
+    location / {
+        root /usr/local/nginx/html;
+        index index.html;
+        try_files $uri $uri/ /index.html;
+    }
+}
+}
+```
