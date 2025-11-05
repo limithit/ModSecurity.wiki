@@ -33,7 +33,7 @@ cat /etc/filebeat/modsecurity.yml
 ```
 filebeat.inputs:
 - type: log
-  enabled: true             
+  enabled: true       #version <=8.19         
   encoding: UTF-8
   paths: /var/log/modsec_audit.log
   json.keys_under_root: true
