@@ -26,12 +26,14 @@ output {
 
 ```
 ## filebeat
+
+`Note that supported fields may vary across filebeat versions, requiring manual field adjustments.`
 systemctl enable filebeat --now
 cat /etc/filebeat/modsecurity.yml
 ```
 filebeat.inputs:
 - type: log
-  enabled: true
+  enabled: true             
   encoding: UTF-8
   paths: /var/log/modsec_audit.log
   json.keys_under_root: true
