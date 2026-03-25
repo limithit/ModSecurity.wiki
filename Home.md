@@ -70,9 +70,18 @@ http {
                       '"$http_user_agent" "$http_x_forwarded_for"';
 
     access_log  /var/log/nginx/access.log  main;
-
+    # global 
     modsecurity on;
     modsecurity_rules_file /etc/nginx/modsecurity/modsecurity.conf;
+
+   server {
+      ......
+    # local
+    modsecurity on;
+    modsecurity_rules_file /etc/nginx/modsecurity/detection_only.conf;
+      ......
+      }
+
 ...........
 ```
 
